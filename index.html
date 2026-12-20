@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dia 19 do Advento</title>
+  <meta name="description" content="Um presente especial de Natal — Dia 19 do Advento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="state-closed">
+  <!-- Ambient Christmas night background -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="bokeh-layer" id="bokehLayer"></div>
+    <svg class="pine-silhouette" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+      <path
+        fill="#07120e"
+        opacity="0.82"
+        d="M0,200 L0,165 L35,120 L55,152 L82,98 L108,145 L130,118 L158,162 L195,140 L225,172 L270,152 L310,178 L360,165 L400,185 L455,172 L520,188 L600,178 L690,192 L780,182 L860,190 L940,176 L1010,186 L1080,168 L1135,180 L1185,155 L1220,170 L1260,122 L1292,158 L1328,96 L1360,148 L1392,115 L1440,168 L1440,200 Z"
+      />
+      <path
+        fill="#0b1b14"
+        opacity="0.92"
+        d="M0,200 L0,182 L22,152 L44,178 L72,135 L98,176 L138,158 L175,186 L240,180 L310,194 L420,188 L560,196 L720,194 L880,196 L1020,188 L1145,192 L1225,172 L1275,186 L1312,138 L1344,174 L1382,146 L1418,178 L1440,170 L1440,200 Z"
+      />
+    </svg>
+  </div>
+
+  <!-- Top fairy lights garland across the screen -->
+  <div class="top-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="xMidYMin slice">
+      <path
+        d="M-20,12 Q150,74 300,26 T600,32 T900,26 T1220,18"
+        fill="none"
+        stroke="#27402f"
+        stroke-width="3.2"
+      />
+      <path
+        d="M-20,12 Q150,74 300,26 T600,32 T900,26 T1220,18"
+        fill="none"
+        stroke="#c9a24b"
+        stroke-width="0.9"
+        stroke-dasharray="4 7"
+        opacity="0.65"
+      />
+      <!-- Bulbs -->
+      <g class="garland-bulbs">
+        <g transform="translate(80,38)"><circle r="6" class="bulb bulb-gold" /><circle r="16" class="bulb-glow glow-gold" /></g>
+        <g transform="translate(175,48)"><circle r="6" class="bulb bulb-red" /><circle r="16" class="bulb-glow glow-red" /></g>
+        <g transform="translate(275,32)"><circle r="6" class="bulb bulb-warm" /><circle r="16" class="bulb-glow glow-warm" /></g>
+        <g transform="translate(380,18)"><circle r="5.5" class="bulb bulb-green" /><circle r="15" class="bulb-glow glow-green" /></g>
+        <g transform="translate(495,18)"><circle r="6" class="bulb bulb-gold" /><circle r="16" class="bulb-glow glow-gold" /></g>
+        <g transform="translate(600,32)"><circle r="6.5" class="bulb bulb-red" /><circle r="17" class="bulb-glow glow-red" /></g>
+        <g transform="translate(715,44)"><circle r="6" class="bulb bulb-warm" /><circle r="16" class="bulb-glow glow-warm" /></g>
+        <g transform="translate(825,40)"><circle r="6" class="bulb bulb-green" /><circle r="15" class="bulb-glow glow-green" /></g>
+        <g transform="translate(935,19)"><circle r="6" class="bulb bulb-gold" /><circle r="16" class="bulb-glow glow-gold" /></g>
+        <g transform="translate(1045,16)"><circle r="6" class="bulb bulb-red" /><circle r="16" class="bulb-glow glow-red" /></g>
+        <g transform="translate(1140,26)"><circle r="5.5" class="bulb bulb-warm" /><circle r="15" class="bulb-glow glow-warm" /></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Full-screen snow & celebratory burst canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating audio control -->
+  <button
+    type="button"
+    id="soundToggle"
+    class="sound-toggle"
+    aria-label="Ativar ou silenciar música"
+    aria-pressed="true"
+    title="Som"
+  >
+    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    </svg>
+  </button>
+
+  <main class="experience" id="experience">
+    <!-- Stage 1: Gift Box -->
+    <section class="gift-stage" id="giftStage" aria-label="Presente do Dia 19 do Advento">
+      <header class="intro-header">
+        <div class="advent-pill">
+          <span class="pill-star" aria-hidden="true">✦</span>
+          <span>Dia 19 do Advento</span>
+          <span class="pill-star" aria-hidden="true">✦</span>
+        </div>
+        <h1 class="cta-title" id="giftTitle">Clique para abrir</h1>
+        <p class="cta-subtitle">Um presente especial de Natal espera por você</p>
+      </header>
+
+      <div class="gift-scene">
+        <div class="gift-aura" aria-hidden="true"></div>
+        <div class="light-beam" aria-hidden="true"></div>
+        <div class="gift-floor-shadow" aria-hidden="true"></div>
+
+        <!-- Rising sealed envelope during animation -->
+        <div class="rising-envelope" id="risingEnvelope" aria-hidden="true">
+          <div class="env-back"></div>
+          <div class="env-letter-peek">
+            <span>Com amor</span>
+          </div>
+          <div class="env-flap-left"></div>
+          <div class="env-flap-right"></div>
+          <div class="env-flap-bottom"></div>
+          <div class="env-flap-top"></div>
+          <div class="env-wax-seal">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="17" fill="#9f1d27" />
+              <circle cx="20" cy="20" r="13.5" fill="none" stroke="#f0cf7b" stroke-width="1" opacity="0.7" />
+              <path
+                d="M20 27.5 C20 27.5 11.8 22.3 11.8 16.6 C11.8 13.7 14 11.8 16.5 11.8 C18.2 11.8 19.4 12.8 20 14 C20.6 12.8 21.8 11.8 23.5 11.8 C26 11.8 28.2 13.7 28.2 16.6 C28.2 22.3 20 27.5 20 27.5 Z"
+                fill="#f5dc93"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Interactive gift box button -->
+        <button
+          type="button"
+          class="gift-button"
+          id="giftButton"
+          aria-labelledby="giftTitle"
+          aria-describedby="giftHint"
+        >
+          <div class="gift-box" id="giftBox">
+            <!-- Gift Lid -->
+            <div class="gift-lid" id="giftLid">
+              <div class="gift-bow" aria-hidden="true">
+                <span class="bow-loop bow-loop-left"></span>
+                <span class="bow-loop bow-loop-right"></span>
+                <span class="bow-tail bow-tail-left"></span>
+                <span class="bow-tail bow-tail-right"></span>
+                <span class="bow-knot"></span>
+              </div>
+              <div class="lid-top"></div>
+              <div class="lid-front">
+                <span class="ribbon-vertical"></span>
+              </div>
+              <div class="lid-side lid-side-left">
+                <span class="ribbon-vertical"></span>
+              </div>
+              <div class="lid-side lid-side-right">
+                <span class="ribbon-vertical"></span>
+              </div>
+            </div>
+
+            <!-- Inner warm glow visible when lid lifts -->
+            <div class="box-interior" aria-hidden="true"></div>
+
+            <!-- Gift Base -->
+            <div class="gift-base">
+              <div class="base-front">
+                <span class="ribbon-vertical"></span>
+                <span class="ribbon-horizontal"></span>
+                <div class="gift-tag" aria-hidden="true">
+                  <span class="tag-hole"></span>
+                  <span class="tag-day">19</span>
+                  <span class="tag-label">Dez</span>
+                </div>
+              </div>
+              <div class="base-side base-side-right"></div>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <p class="tap-hint" id="giftHint">
+        <span class="hint-dot" aria-hidden="true"></span>
+        Toque ou clique no presente
+      </p>
+    </section>
+
+    <!-- Stage 2: Christmas Letter -->
+    <section
+      class="letter-stage"
+      id="letterStage"
+      aria-label="Carta de Natal"
+      aria-hidden="true"
+    >
+      <article class="letter-card" id="letterCard">
+        <!-- Decorative SVG Christmas Corner Ornaments -->
+        <svg class="corner-ornament corner-tl" viewBox="0 0 180 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="pineGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1e4b34" />
+              <stop offset="100%" stop-color="#0f2c1e" />
+            </linearGradient>
+            <linearGradient id="goldBauble" x1="30%" y1="20%" x2="80%" y2="90%">
+              <stop offset="0%" stop-color="#fce8a6" />
+              <stop offset="45%" stop-color="#d4a441" />
+              <stop offset="100%" stop-color="#8b6216" />
+            </linearGradient>
+            <linearGradient id="redBauble" x1="30%" y1="20%" x2="80%" y2="90%">
+              <stop offset="0%" stop-color="#e35359" />
+              <stop offset="50%" stop-color="#a81d26" />
+              <stop offset="100%" stop-color="#5d0c12" />
+            </linearGradient>
+          </defs>
+          <!-- Pine branch -->
+          <path d="M-8,-6 Q45,28 112,24" stroke="#3a2a1e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <path d="M-6,-4 Q26,56 32,126" stroke="#3a2a1e" stroke-width="3" fill="none" stroke-linecap="round" />
+          <!-- Pine needles -->
+          <g stroke="url(#pineGrad1)" stroke-width="2.6" stroke-linecap="round">
+            <line x1="20" y1="10" x2="36" y2="-4" />
+            <line x1="34" y1="16" x2="54" y2="1" />
+            <line x1="50" y1="20" x2="72" y2="5" />
+            <line x1="68" y1="23" x2="90" y2="8" />
+            <line x1="86" y1="24" x2="108" y2="11" />
+            <line x1="28" y1="14" x2="40" y2="36" />
+            <line x1="46" y1="20" x2="58" y2="42" />
+            <line x1="66" y1="22" x2="78" y2="44" />
+            <line x1="86" y1="24" x2="98" y2="42" />
+            <line x1="12" y1="26" x2="-2" y2="44" />
+            <line x1="20" y1="44" x2="2" y2="64" />
+            <line x1="26" y1="66" x2="8" y2="86" />
+            <line x1="29" y1="88" x2="12" y2="108" />
+            <line x1="18" y1="38" x2="42" y2="54" />
+            <line x1="24" y1="60" x2="46" y2="76" />
+            <line x1="28" y1="84" x2="48" y2="98" />
+          </g>
+          <!-- Holly leaves -->
+          <path d="M22,22 C44,12 58,24 62,36 C48,38 36,34 22,22 Z" fill="#1e5739" stroke="#103622" stroke-width="1" />
+          <path d="M22,22 C16,44 26,60 38,68 C42,54 38,38 22,22 Z" fill="#256744" stroke="#103622" stroke-width="1" />
+          <!-- Hanging gold & red baubles -->
+          <line x1="78" y1="24" x2="78" y2="56" stroke="#c89e3c" stroke-width="1.2" />
+          <rect x="74" y="54" width="8" height="4.5" rx="1" fill="#d9b052" />
+          <circle cx="78" cy="70" r="13" fill="url(#goldBauble)" />
+          <ellipse cx="73.5" cy="65" rx="3.2" ry="2.2" transform="rotate(-25 73.5 65)" fill="#fff8dc" opacity="0.72" />
+
+          <line x1="32" y1="74" x2="32" y2="102" stroke="#c89e3c" stroke-width="1.2" />
+          <rect x="28.5" y="100" width="7" height="4" rx="1" fill="#d9b052" />
+          <circle cx="32" cy="114" r="10.5" fill="url(#redBauble)" />
+          <ellipse cx="28.5" cy="110" rx="2.6" ry="1.8" transform="rotate(-25 28.5 110)" fill="#ffe4e4" opacity="0.6" />
+          <!-- Holly berries -->
+          <circle cx="24" cy="24" r="5.5" fill="#b71e29" />
+          <circle cx="32" cy="30" r="5" fill="#cc2631" />
+          <circle cx="21" cy="33" r="4.8" fill="#9c1821" />
+          <circle cx="22.5" cy="22" r="1.4" fill="#ffb8b8" opacity="0.8" />
+          <circle cx="30.5" cy="28" r="1.2" fill="#ffb8b8" opacity="0.75" />
+          <circle cx="19.5" cy="31.5" r="1.1" fill="#ffb8b8" opacity="0.7" />
+        </svg>
+
+        <svg class="corner-ornament corner-tr" viewBox="0 0 180 180" aria-hidden="true">
+          <g transform="scale(-1,1) translate(-180,0)">
+            <path d="M-8,-6 Q45,28 112,24" stroke="#3a2a1e" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <path d="M-6,-4 Q26,56 32,126" stroke="#3a2a1e" stroke-width="3" fill="none" stroke-linecap="round" />
+            <g stroke="url(#pineGrad1)" stroke-width="2.6" stroke-linecap="round">
+              <line x1="20" y1="10" x2="36" y2="-4" />
+              <line x1="34" y1="16" x2="54" y2="1" />
+              <line x1="50" y1="20" x2="72" y2="5" />
+              <line x1="68" y1="23" x2="90" y2="8" />
+              <line x1="86" y1="24" x2="108" y2="11" />
+              <line x1="28" y1="14" x2="40" y2="36" />
+              <line x1="46" y1="20" x2="58" y2="42" />
+              <line x1="66" y1="22" x2="78" y2="44" />
+              <line x1="86" y1="24" x2="98" y2="42" />
+              <line x1="12" y1="26" x2="-2" y2="44" />
+              <line x1="20" y1="44" x2="2" y2="64" />
+              <line x1="26" y1="66" x2="8" y2="86" />
+              <line x1="29" y1="88" x2="12" y2="108" />
+              <line x1="18" y1="38" x2="42" y2="54" />
+              <line x1="24" y1="60" x2="46" y2="76" />
+              <line x1="28" y1="84" x2="48" y2="98" />
+            </g>
+            <path d="M22,22 C44,12 58,24 62,36 C48,38 36,34 22,22 Z" fill="#1e5739" stroke="#103622" stroke-width="1" />
+            <path d="M22,22 C16,44 26,60 38,68 C42,54 38,38 22,22 Z" fill="#256744" stroke="#103622" stroke-width="1" />
+            <line x1="78" y1="24" x2="78" y2="52" stroke="#c89e3c" stroke-width="1.2" />
+            <rect x="74" y="50" width="8" height="4.5" rx="1" fill="#d9b052" />
+            <circle cx="78" cy="66" r="12.5" fill="url(#redBauble)" />
+            <ellipse cx="73.5" cy="61" rx="3" ry="2.1" transform="rotate(-25 73.5 61)" fill="#ffe4e4" opacity="0.65" />
+            <line x1="32" y1="74" x2="32" y2="104" stroke="#c89e3c" stroke-width="1.2" />
+            <rect x="28.5" y="102" width="7" height="4" rx="1" fill="#d9b052" />
+            <circle cx="32" cy="116" r="10.5" fill="url(#goldBauble)" />
+            <ellipse cx="28.5" cy="112" rx="2.6" ry="1.8" transform="rotate(-25 28.5 112)" fill="#fff8dc" opacity="0.72" />
+            <circle cx="24" cy="24" r="5.5" fill="#b71e29" />
+            <circle cx="32" cy="30" r="5" fill="#cc2631" />
+            <circle cx="21" cy="33" r="4.8" fill="#9c1821" />
+            <circle cx="22.5" cy="22" r="1.4" fill="#ffb8b8" opacity="0.8" />
+          </g>
+        </svg>
+
+        <!-- Bottom corner holly sprigs -->
+        <svg class="corner-sprig corner-bl" viewBox="0 0 110 90" aria-hidden="true">
+          <path d="M12,78 C24,52 46,44 64,46 C54,64 36,76 12,78 Z" fill="#1e5739" stroke="#103622" stroke-width="1" />
+          <path d="M14,76 C22,64 30,42 22,22 C38,32 42,54 14,76 Z" fill="#2a6e4a" stroke="#103622" stroke-width="1" />
+          <circle cx="19" cy="70" r="5" fill="#b71e29" />
+          <circle cx="27" cy="74" r="4.4" fill="#cc2631" />
+          <circle cx="14" cy="62" r="4.4" fill="#9c1821" />
+          <circle cx="17.8" cy="68.5" r="1.2" fill="#ffcfcf" opacity="0.8" />
+        </svg>
+
+        <svg class="corner-sprig corner-br" viewBox="0 0 110 90" aria-hidden="true">
+          <g transform="scale(-1,1) translate(-110,0)">
+            <path d="M12,78 C24,52 46,44 64,46 C54,64 36,76 12,78 Z" fill="#1e5739" stroke="#103622" stroke-width="1" />
+            <path d="M14,76 C22,64 30,42 22,22 C38,32 42,54 14,76 Z" fill="#2a6e4a" stroke="#103622" stroke-width="1" />
+            <circle cx="19" cy="70" r="5" fill="#b71e29" />
+            <circle cx="27" cy="74" r="4.4" fill="#cc2631" />
+            <circle cx="14" cy="62" r="4.4" fill="#9c1821" />
+            <circle cx="17.8" cy="68.5" r="1.2" fill="#ffcfcf" opacity="0.8" />
+          </g>
+        </svg>
+
+        <!-- Subtle snowflake watermarks -->
+        <svg class="watermark-flake flake-1" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#c69b3d" stroke-width="1.6" stroke-linecap="round" fill="none">
+            <line x1="32" y1="6" x2="32" y2="58" />
+            <line x1="6" y1="32" x2="58" y2="32" />
+            <line x1="14" y1="14" x2="50" y2="50" />
+            <line x1="50" y1="14" x2="14" y2="50" />
+            <polyline points="26,12 32,18 38,12" />
+            <polyline points="26,52 32,46 38,52" />
+            <polyline points="12,26 18,32 12,38" />
+            <polyline points="52,26 46,32 52,38" />
+          </g>
+        </svg>
+
+        <svg class="watermark-flake flake-2" viewBox="0 0 64 64" aria-hidden="true">
+          <g stroke="#9d1f29" stroke-width="1.4" stroke-linecap="round" fill="none">
+            <line x1="32" y1="8" x2="32" y2="56" />
+            <line x1="8" y1="32" x2="56" y2="32" />
+            <line x1="15" y1="15" x2="49" y2="49" />
+            <line x1="49" y1="15" x2="15" y2="49" />
+            <circle cx="32" cy="32" r="5" />
+          </g>
+        </svg>
+
+        <!-- Inner embossed border -->
+        <div class="letter-frame">
+          <header class="letter-header">
+            <div class="wax-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="27" fill="#991c26" />
+                <circle cx="32" cy="32" r="22.5" fill="none" stroke="#f0d17d" stroke-width="1.3" stroke-dasharray="2.5 2.5" opacity="0.82" />
+                <path
+                  d="M32 15 L35.2 24.5 L45 24.5 L37.1 30.3 L40.1 39.8 L32 34 L23.9 39.8 L26.9 30.3 L19 24.5 L28.8 24.5 Z"
+                  fill="#f7df99"
+                />
+                <text x="32" y="51" text-anchor="middle" fill="#f7df99" font-size="9" font-family="Playfair Display, Georgia, serif" font-weight="600">19</text>
+              </svg>
+            </div>
+            <p class="letter-kicker">Calendário do Advento · 19 de Dezembro</p>
+            <h2 class="letter-heading">Dia 19 do Advento</h2>
+            <div class="gold-divider" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 24 24" width="18" height="18">
+                <path d="M12 2 L14.4 9.2 L22 12 L14.4 14.8 L12 22 L9.6 14.8 L2 12 L9.6 9.2 Z" fill="#c79733" />
+              </svg>
+              <span></span>
+            </div>
+          </header>
+
+          <div class="letter-body">
+            <p class="letter-paragraph p-1">
+              Esse é o presente de hoje, queria usar essa carta pra te agradecer pelo ano incrível que eu tive com você. Todos os momentos bons foram melhores com você, todos os momentos difíceis foram mais fáceis com voce e todos os momentos comuns foram diferentes com você.
+            </p>
+            <p class="letter-paragraph p-2">
+              Quero que esse seja mais um natal bom para nos dois, ja que tanta coisa aconteceu ano passado. Quero que os proximos natais sejam ainda melhores, pois tudo com voce se supera.
+            </p>
+            <p class="letter-paragraph p-3">
+              Esse ano, meu momento favorito com voce foi nossa viagem juntos, tudo que a gente sonhou de uma viagem, a gente fez amor, juntos e deu certo. Obrigado por me fazer gostar de viajar, você é parte disso.
+            </p>
+            <p class="letter-paragraph p-4">
+              Obrigado por me ensinar tanto e me fazer mais feliz todos os dias. Você é o melhor presente que eu poderia receber debaixo da minha arvore de natal.
+            </p>
+          </div>
+
+          <footer class="letter-footer">
+            <div class="mini-ornament-line" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 28 24" width="22" height="18">
+                <path
+                  d="M14 21 C14 21 3 14.2 3 7.5 C3 4 5.8 1.5 9.1 1.5 C11.3 1.5 13 2.7 14 4.3 C15 2.7 16.7 1.5 18.9 1.5 C22.2 1.5 25 4 25 7.5 C25 14.2 14 21 14 21 Z"
+                  fill="#a61e27"
+                />
+              </svg>
+              <span></span>
+            </div>
+            <p class="letter-signature">Com amor, seu namorado</p>
+          </footer>
+        </div>
+      </article>
+
+      <div class="letter-actions">
+        <button type="button" id="replayButton" class="action-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Abrir o presente novamente
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
